@@ -1,0 +1,62 @@
+﻿<Window x:Class="ConcertAgencyApp.SalesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Оформление продаж" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <TabControl FontSize="14">
+            <TabItem Header="Новая продажа">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Концерт:" VerticalAlignment="Center" Margin="0,0,0,10" FontSize="14"/>
+                    <ComboBox Grid.Row="0" Grid.Column="1" x:Name="ConcertComboBox" Margin="0,0,0,15" FontSize="14"
+                              IsEditable="True" IsTextSearchEnabled="True" TextSearch.TextPath="Display"
+                              SelectionChanged="ConcertComboBox_SelectionChanged" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Категория:" VerticalAlignment="Center" Margin="0,0,0,10" FontSize="14"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="CategoryComboBox" Margin="0,0,0,15" FontSize="14"
+                              IsEditable="True" IsTextSearchEnabled="True" TextSearch.TextPath="Display" 
+                              SelectionChanged="CategoryComboBox_SelectionChanged" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Количество:" VerticalAlignment="Center" Margin="0,0,0,10" FontSize="14"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="QuantityTextBox" Margin="0,0,0,15" Width="120" HorizontalAlignment="Left" FontSize="14"
+                              TextChanged="QuantityTextBox_TextChanged"/>
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Канал продаж:" VerticalAlignment="Center" Margin="0,0,0,10" FontSize="14"/>
+                    <ComboBox Grid.Row="3" Grid.Column="1" x:Name="ChannelComboBox" Margin="0,0,0,15" Width="200" HorizontalAlignment="Left" FontSize="14">
+                        <ComboBoxItem Content="касса"/>
+                        <ComboBoxItem Content="сайт"/>
+                        <ComboBoxItem Content="партнер"/>
+                        <ComboBoxItem Content="агрегатор"/>
+                    </ComboBox>
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Сумма к оплате:" VerticalAlignment="Center" Margin="0,0,0,10" FontSize="14" FontWeight="Bold"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="TotalAmountText" Text="0.00 руб." FontSize="16" FontWeight="Bold" Foreground="#FFF32121" Margin="0,0,0,15"/>
+                    <Button Grid.Row="5" Grid.Column="1" Content="Оформить продажу" Click="Sell_Click" 
+                            HorizontalAlignment="Left" Padding="20,10" FontSize="14" Background="#FF7B1ABE" Foreground="White" BorderThickness="0" Cursor="Hand" Margin="0,10,0,199" Width="257"/>
+                    <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" x:Name="ResultText" FontSize="16" Margin="0,99,0,-15" Foreground="Black"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="История продаж">
+                <DataGrid x:Name="HistoryGrid" Margin="15" 
+                          AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                          FontSize="13" RowHeight="30" ColumnHeaderHeight="35">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID чека" Binding="{Binding ID_Sale}" Width="80"/>
+                        <DataGridTextColumn Header="Дата и время" Binding="{Binding Sales_date, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" Width="150"/>
+                        <DataGridTextColumn Header="Сумма (руб.)" Binding="{Binding Total_amount, StringFormat=N2}" Width="120"/>
+                        <DataGridTextColumn Header="Канал" Binding="{Binding Sales_channel}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

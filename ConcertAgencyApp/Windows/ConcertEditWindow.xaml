@@ -1,0 +1,53 @@
+﻿<Window x:Class="ConcertAgencyApp.ConcertEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Концерт" Height="420" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Дата:" VerticalAlignment="Center" Margin="0,0,0,10"/>
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="DateTextBox" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Время:" VerticalAlignment="Center" Margin="0,0,0,10"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="TimeTextBox" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Артист:" VerticalAlignment="Center" Margin="0,0,0,10"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" x:Name="ArtistComboBox" Margin="0,0,0,10"
+                  IsEditable="True" IsTextSearchEnabled="True" TextSearch.TextPath="Display"
+                  SelectionChanged="ArtistComboBox_SelectionChanged"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Договор:" VerticalAlignment="Center" Margin="0,0,0,10"/>
+        <ComboBox Grid.Row="3" Grid.Column="1" x:Name="ContractComboBox" Margin="0,0,0,10"
+                  IsEditable="True" IsTextSearchEnabled="True" TextSearch.TextPath="Display"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Площадка:" VerticalAlignment="Center" Margin="0,0,0,10"/>
+        <ComboBox Grid.Row="4" Grid.Column="1" x:Name="AreaComboBox" Margin="0,0,0,10"
+                  IsEditable="True" IsTextSearchEnabled="True" TextSearch.TextPath="Display"/>
+
+        <TextBlock Grid.Row="5" Grid.Column="0" Text="Статус:" VerticalAlignment="Center" Margin="0,0,0,10"/>
+        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+            <ComboBox x:Name="StatusComboBox" Width="160" Margin="0,0,0,10">
+                <ComboBoxItem Content="планируется"/>
+                <ComboBoxItem Content="в продаже"/>
+                <ComboBoxItem Content="перенесен"/>
+                <ComboBoxItem Content="отменен"/>
+                <ComboBoxItem Content="проведен"/>
+            </ComboBox>
+            <Button Content="Сохранить" Click="Save_Click" Margin="15,0,5,0" Padding="12,4"/>
+            <Button Content="Отмена" Click="Cancel_Click" Padding="12,4"/>
+        </StackPanel>
+    </Grid>
+</Window>

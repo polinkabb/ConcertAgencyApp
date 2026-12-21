@@ -1,0 +1,68 @@
+﻿<Window x:Class="ConcertAgencyApp.AreaEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Площадка" Height="400" Width="450"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0" Header="Основная информация" Margin="0,0,0,10">
+            <StackPanel Margin="5">
+                <TextBlock Text="Название:" Margin="0,0,0,5"/>
+                <TextBox x:Name="NameTextBox" Margin="0,0,0,10"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="1" Header="Адрес" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Город:" Margin="0,0,0,5"/>
+                <TextBox Grid.Row="0" Grid.Column="0" x:Name="CityTextBox" Margin="42,0,5,10" Grid.ColumnSpan="2"/>
+
+                <TextBlock Grid.Row="1" Text="Улица:"/>
+                <TextBox Grid.Row="1" x:Name="StreetTextBox" Margin="42,0,151,5" Grid.ColumnSpan="2"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="Дом:" Margin="53,0,5,5"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="HouseTextBox" Margin="87,0,5,5"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Характеристики" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                    <TextBlock Text="Вместимость (чел.):" Margin="0,0,0,5"/>
+                    <TextBox x:Name="CapacityTextBox" Margin="0,0,0,10"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                    <TextBlock Text="Стоимость аренды (руб.):" Margin="0,0,0,5"/>
+                    <TextBox x:Name="CostTextBox" Margin="0,0,0,10"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Сохранить" Click="Save_Click" Margin="0,0,10,0" Padding="15,5"/>
+            <Button Content="Отмена" Click="Cancel_Click" Padding="15,5"/>
+        </StackPanel>
+    </Grid>
+</Window>
