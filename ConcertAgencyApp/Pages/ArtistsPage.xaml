@@ -21,7 +21,7 @@
                   SelectionMode="Single"
                   FontSize="13"
                   RowHeight="30"
-                  ColumnHeaderHeight="35" SelectionChanged="ArtistsGrid_SelectionChanged">
+                  ColumnHeaderHeight="35">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding ID_Artist}" Width="60"/>
                 <DataGridTextColumn Header="Имя / Название" Binding="{Binding Name}" Width="*"/>
